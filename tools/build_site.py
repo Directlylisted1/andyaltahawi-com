@@ -50,7 +50,7 @@ SEO = {
     "direct-nyse-listings": ("Direct NYSE Listings — Requirements & Advisory | Andy Altahawi",
                              "NYSE direct listing advisory for U.S. and international issuers: market-value and shareholder requirements, exchange qualification, and cross-border structuring for a New York Stock Exchange direct listing."),
     "equity-line-facility": ("Equity Line Facility (ELOC) — Post-Listing Capital up to $750M | Andy Altahawi",
-                             "Flexible post-listing equity financing: institutional equity line facilities of up to $750 million for newly listed and established public companies, structured and negotiated by a veteran capital markets consultant."),
+                             "Issuer-driven post-listing equity financing: equity line facilities of up to $750 million, structured by the practice and referred to unaffiliated institutional investors, for newly listed and established public companies."),
     "record": ("Record and Regulatory History — Andy Altahawi",
                "The complete, source-linked record of Andy Altahawi's four-decade career in international law and U.S. capital markets, including a full and direct account of the 2018–2019 Longfin matter and its resolution."),
     "longfin-statement": ("The Longfin Matter — Andy Altahawi's Statement",
@@ -220,7 +220,7 @@ SERVICE_DESC = {
     "international-advisory": "International advisory and cross-border legal practice: cross-border M&A, international commercial arbitration, investor-state disputes, public international law, and multijurisdictional litigation strategy.",
     "direct-nasdaq-listings": "Advisory services for NASDAQ direct listings: listing readiness, registration statement strategy, exchange qualification, and cross-border structuring for international issuers.",
     "direct-nyse-listings": "Advisory services for NYSE direct listings: eligibility assessment, exchange application and qualification management, and preparation for the opening trade.",
-    "equity-line-facility": "Introductions to unaffiliated institutional equity line (ELOC) providers and advisory support on terms, registration coordination, and exchange compliance. Not an offer of financing or securities.",
+    "equity-line-facility": "Structuring of issuer-driven equity line (ELOC) facilities and referral to unaffiliated institutional investors, with advisory support on terms, registration coordination, and exchange compliance. Not an offer of financing or securities.",
 }
 
 
@@ -265,7 +265,7 @@ def jsonld(slug: str, title: str, desc: str, url: str, keywords: str, faq_items=
                                       "U.S.-admitted securities attorneys."),
         "serviceType": ["NYSE and NASDAQ listing readiness and qualification advisory",
                         "Direct listing advisory", "issuer-driven Regulation A+ and registered offering preparation",
-                        "Equity line facility introductions and negotiation support",
+                        "Equity line facility structuring and referral to unaffiliated institutional investors",
                         "Cross-border corporate structuring", "International commercial arbitration counsel",
                         "Corporate governance advisory"],
         "url": home,
@@ -420,7 +420,7 @@ def home_body() -> str:
     <div class="grid-3">
       <div class="card reveal"><h3>Direct NASDAQ Listings</h3><p>Go public without an IPO: no underwriter discount, no lock-up period, greater control, and access to a broad investor base. End-to-end NASDAQ qualification and listing readiness.</p><a class="more" href="/direct-nasdaq-listings/">Explore NASDAQ &rarr;</a></div>
       <div class="card reveal d1"><h3>Direct NYSE Listings</h3><p>The prestige, liquidity, and investor confidence of the New York Stock Exchange — with clear guidance through the market value, shareholder, and price requirements of a direct listing.</p><a class="more" href="/direct-nyse-listings/">Explore NYSE &rarr;</a></div>
-      <div class="card reveal d2"><h3>Equity Line Facility</h3><p>Institutional post-listing financing of up to $750 million. Flexible, cost-effective access to growth capital once your company is public — drawn on your timetable, not the market's.</p><a class="more" href="/equity-line-facility/">Explore ELOC &rarr;</a></div>
+      <div class="card reveal d2"><h3>Equity Line Facility</h3><p>Issuer-driven post-listing financing of up to $750 million, structured by the practice and referred to an unaffiliated institutional investor — drawn on your timetable, not the market's.</p><a class="more" href="/equity-line-facility/">Explore ELOC &rarr;</a></div>
     </div>
   </div>
 </section>

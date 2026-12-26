@@ -276,7 +276,7 @@ ALTAHAWI_HTML_12;
 	<li>Coordination of auditors, U.S. securities counsel, transfer agent, and market maker relationships</li>
 	<li>Corporate governance alignment — board composition, committees, and reporting frameworks</li>
 	<li>Cross-border structuring for international issuers seeking a U.S. listing</li>
-	<li>Post-listing support, including <a href="/equity-line-facility/">equity line facilities of up to $750 million</a></li>
+	<li>Post-listing support, including <a href="/equity-line-facility/">issuer-driven equity line facilities of up to $750 million</a></li>
 </ul>
 
 <div class="callout"><p><strong>International issuers are a specialty, not an exception.</strong> With four decades of cross-border legal practice alongside his Wall Street career, Mr. Altahawi structures foreign issuers for compliant entry into U.S. markets — entity selection, foreign private issuer status, F-1 registration, and governance harmonization — as part of a single, coordinated listing mandate.</p></div>
@@ -368,10 +368,10 @@ ALTAHAWI_HTML_14;
 	}
 
 	$content = <<<'ALTAHAWI_HTML_15'
-<p class="lead">A listing is the beginning of a public company's capital story, not the end of it. Through established institutional relationships, clients are connected with equity line facilities (ELOC) of up to <strong>$750 million</strong> in post-listing financing — flexible, cost-effective capital drawn on the company's timetable.</p>
+<p class="lead">A listing is the beginning of a public company's capital story, not the end of it. The practice structures issuer-driven equity line facilities (ELOC) of up to <strong>$750 million</strong> in post-listing financing and refers each facility to an unaffiliated institutional investor — flexible, cost-effective capital drawn on the issuer's timetable.</p>
 
 <h2>How an Equity Line Works</h2>
-<p>An equity line of credit is a committed facility under which an institutional investor agrees to purchase newly issued shares from the company, at market-based pricing, in amounts and at times the company chooses over a multi-year commitment period. Unlike a traditional issuer-driven follow-on offering, there is no fixed raise date, no roadshow, and no obligation to draw: the company controls if, when, and how much.</p>
+<p>An equity line of credit is an issuer-driven committed facility under which an unaffiliated institutional investor agrees to purchase newly issued shares from the company, at market-based pricing, in amounts and at times the company chooses over a multi-year commitment period. Unlike a traditional issuer-driven follow-on offering, there is no fixed raise date, no roadshow, and no obligation to draw: the company controls if, when, and how much.</p>
 
 <h2>Why Public Companies Use ELOCs</h2>
 <ul>
@@ -384,7 +384,7 @@ ALTAHAWI_HTML_14;
 
 <h2>The Advisory Mandate</h2>
 <ul>
-	<li>Introduction to institutional equity line providers suited to the issuer's size and trading profile</li>
+	<li>Structuring of the facility and referral of the deal to an unaffiliated institutional investor suited to the issuer's size and trading profile</li>
 	<li>Term sheet negotiation — commitment size, pricing mechanics, draw limits, and conditions</li>
 	<li>Coordination of the resale registration statement with U.S. securities counsel</li>
 	<li>Exchange compliance review — shareholder approval rules, share issuance caps, and listing standards</li>
@@ -393,7 +393,7 @@ ALTAHAWI_HTML_14;
 
 <div class="callout"><p><strong>Structured for newly listed companies.</strong> An ELOC pairs naturally with a <a href="/direct-nasdaq-listings/">direct listing</a>, which raises no primary capital at the opening trade. Together they replicate the issuer-driven capital-raising function of an IPO — on terms the company, not the syndicate, controls.</p></div>
 
-<div class="notice"><p>Facilities are provided by unaffiliated institutional investors and are subject to their diligence, documentation, and market conditions. Nothing on this page is an offer of financing or an offer to sell securities.</p></div>
+<div class="notice"><p>Facilities are structured by the practice, referred to, and funded by unaffiliated institutional investors, and are subject to their diligence, documentation, and market conditions. Nothing on this page is an offer of financing or an offer to sell securities.</p></div>
 ALTAHAWI_HTML_15;
 	$slug = 'equity-line-facility';
 	$parent_slug = '';
