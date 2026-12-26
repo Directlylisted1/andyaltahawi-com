@@ -555,6 +555,9 @@ def main():
     shutil.copytree(src_assets, OUT / "assets")
 
     tpl_dir = Path(__file__).resolve().parent / "site-assets"
+    # new monogram (tools/make_logo.py) replaces the WordPress-era favicons
+    for f in (tpl_dir / "brand").glob("favicon*"):
+        shutil.copy2(f, OUT / "assets" / "img" / f.name)
     shutil.copy2(tpl_dir / "style.css", OUT / "style.css")
     shutil.copy2(tpl_dir / "site.js", OUT / "site.js")
     if (ROOT / "google22e8f855b2546f59.html").exists():

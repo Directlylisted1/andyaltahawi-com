@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <circle cx="256" cy="256" r="248" fill="#14325f"/>
-  <circle cx="256" cy="256" r="228" fill="none" stroke="#cfa759" stroke-width="14"/>
-  <text x="256" y="268" text-anchor="middle" dominant-baseline="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-size="230"
-        letter-spacing="6" fill="#cfa759">AA</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#665efd"/>
+      <stop offset="1" stop-color="#2e2b8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <polyline points="118,372 196,142 274,372 352,142 430,372" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="160" y1="292" x2="388" y2="292" stroke="#fff" stroke-width="38" stroke-linecap="round"/>
 </svg>
