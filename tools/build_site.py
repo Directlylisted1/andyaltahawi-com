@@ -7,6 +7,7 @@ Content sources:
   - altahawi-international/assets      (all images)
 Output: site/ ready for Render static hosting. Run: python tools/build_site.py
 """
+import html
 import json
 import re
 import shutil
@@ -172,6 +173,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="keywords" content="__KEYWORDS__">
 <link rel="canonical" href="__CANON__">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Andy Altahawi">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
 <meta property="og:url" content="__CANON__">
@@ -179,6 +181,8 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/assets/img/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,35 +216,86 @@ def tokens(s: str) -> str:
              .replace("__BASE__", BASE_URL))
 
 
-def jsonld(slug: str, title: str, desc: str, url: str, faq_items=None) -> str:
+SERVICE_DESC = {
+    "international-advisory": "International advisory and cross-border legal practice: cross-border M&A, international commercial arbitration, investor-state disputes, public international law, and multijurisdictional litigation strategy.",
+    "direct-nasdaq-listings": "Advisory services for NASDAQ direct listings: listing readiness, registration statement strategy, exchange qualification, and cross-border structuring for international issuers.",
+    "direct-nyse-listings": "Advisory services for NYSE direct listings: eligibility assessment, exchange application and qualification management, and preparation for the opening trade.",
+    "equity-line-facility": "Introductions to unaffiliated institutional equity line (ELOC) providers and advisory support on terms, registration coordination, and exchange compliance. Not an offer of financing or securities.",
+}
+
+
+def jsonld(slug: str, title: str, desc: str, url: str, keywords: str, faq_items=None) -> str:
+    """Same graph the WordPress theme emitted (Person, LegalService, WebSite,
+    per-page Service / FAQPage / WebPage) so nothing is lost in the move."""
+    home = BASE_URL + "/"
+    img = BASE_URL + "/assets/img/"
     person = {
-        "@type": "Person", "@id": BASE_URL + "/#andy-altahawi",
+        "@type": "Person", "@id": home + "#andy-altahawi",
         "name": "Andy Altahawi",
-        "jobTitle": "International Attorney & Capital Markets Consultant",
-        "worksFor": {"@type": "Organization", "name": "Adamson Brothers Corp."},
+        "jobTitle": "International Attorney, Investment Banker & Capital Markets Consultant",
+        "description": ("International attorney (since 1988) and veteran U.S. investment banker advising on "
+                        "NYSE and NASDAQ listings, direct listings, Regulation A+, cross-border M&A, and "
+                        "international commercial arbitration."),
+        "url": home,
+        "image": img + "andy-altahawi.jpg",
+        "worksFor": {"@id": home + "#org"},
         "alumniOf": [
             {"@type": "CollegeOrUniversity", "name": "Cairo University Law School"},
             {"@type": "CollegeOrUniversity", "name": "University of Szeged"},
         ],
-        "knowsAbout": ["NYSE Direct Listings", "NASDAQ Direct Listings", "Regulation A+",
-                       "Cross-Border M&A", "International Commercial Arbitration",
-                       "Investor-State Disputes", "SEC Compliance", "Equity Line Facilities"],
-        "image": BASE_URL + "/assets/img/andy-altahawi.jpg",
-        "url": BASE_URL + "/",
-        "disambiguatingDescription": ("International non-U.S. attorney and capital markets advisory consultant. "
-                                      "Not a registered broker-dealer, investment adviser, or funding portal; "
-                                      "does not offer or sell securities."),
+        "knowsAbout": ["NYSE direct listings", "NASDAQ direct listings", "Regulation A+", "Regulation D",
+                       "Regulation S", "SEC compliance", "Cross-border mergers and acquisitions",
+                       "International commercial arbitration", "Investor-state disputes",
+                       "Public international law", "Equity line facilities", "Corporate governance"],
+        "sameAs": ["https://x.com/andyaltahawi"],
     }
-    graph = [
-        person,
-        {"@type": "WebSite", "@id": BASE_URL + "/#website", "url": BASE_URL + "/",
-         "name": "Andy Altahawi", "about": {"@id": BASE_URL + "/#andy-altahawi"}},
-        {"@type": "WebPage", "url": url, "name": title, "description": desc,
-         "isPartOf": {"@id": BASE_URL + "/#website"}, "about": {"@id": BASE_URL + "/#andy-altahawi"}},
-    ]
+    org = {
+        "@type": "LegalService", "@id": home + "#org",
+        "name": "Adamson Brothers Corp.",
+        "address": {"@type": "PostalAddress", "streetAddress": "1621 Central Avenue",
+                    "addressLocality": "Cheyenne", "addressRegion": "WY", "postalCode": "82001",
+                    "addressCountry": "US"},
+        "description": ("Capital markets advisory and international legal practice: exchange listing readiness, "
+                        "direct listing advisory, Regulation A+ and registered offering preparation, and "
+                        "cross-border structuring for issuers entering U.S. markets."),
+        "disambiguatingDescription": ("Advisory and consulting services only. Not a registered broker-dealer, "
+                                      "investment adviser, or funding portal; does not provide investment, legal "
+                                      "(U.S.), or tax advice, and does not offer or sell securities. Guidance "
+                                      "touching on U.S. legal matters is provided in coordination with affiliated "
+                                      "U.S.-admitted securities attorneys."),
+        "serviceType": ["NYSE and NASDAQ listing readiness and qualification advisory",
+                        "Direct listing advisory", "Regulation A+ and registered offering preparation",
+                        "Equity line facility introductions and negotiation support",
+                        "Cross-border corporate structuring", "International commercial arbitration counsel",
+                        "Corporate governance advisory"],
+        "url": home,
+        "logo": {"@type": "ImageObject", "url": img + "favicon-512.png", "width": 512, "height": 512},
+        "image": img + "favicon-512.png",
+        "founder": {"@id": home + "#andy-altahawi"},
+        "foundingDate": "1998",
+        "areaServed": "Worldwide",
+        "email": EMAIL,
+        "telephone": "+1-949-529-2500",
+        "knowsLanguage": ["en", "ar"],
+    }
+    website = {
+        "@type": "WebSite", "@id": home + "#website", "url": home,
+        "name": "Andy Altahawi — International Advisory & Cross-Border Counsel",
+        "publisher": {"@id": home + "#andy-altahawi"},
+        "keywords": keywords, "inLanguage": "en-US",
+    }
+    graph = [person, org, website,
+             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+              "isPartOf": {"@id": home + "#website"}, "about": {"@id": home + "#andy-altahawi"},
+              "inLanguage": "en-US"}]
+    if slug in SERVICE_DESC:
+        graph.append({"@type": "Service", "@id": url + "#service", "name": title.split(" — ")[0].split(" | ")[0],
+                      "description": SERVICE_DESC[slug], "provider": {"@id": home + "#org"},
+                      "areaServed": "Worldwide", "url": url})
     if faq_items:
         graph.append({
             "@type": "FAQPage", "@id": url + "#faq", "url": url, "name": title,
+            "about": {"@id": home + "#andy-altahawi"}, "isPartOf": {"@id": home + "#website"},
             "mainEntity": [{"@type": "Question", "name": q,
                             "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", " ", a).strip()}}
                            for q, a in faq_items],
@@ -252,9 +307,10 @@ def base_page(slug: str, body: str, keywords: str, faq_items=None) -> str:
     title, desc = SEO[slug]
     path = "" if slug == "home" else PAGE_PATHS.get(slug, slug) + "/"
     url = f"{BASE_URL}/{path}"
-    head = (HEAD.replace("__TITLE__", title).replace("__DESC__", desc)
-                .replace("__CANON__", url).replace("__KEYWORDS__", keywords)
-                .replace("__JSONLD__", jsonld(slug, title, desc, url, faq_items)))
+    esc = lambda v: html.escape(v, quote=True)
+    head = (HEAD.replace("__TITLE__", esc(title)).replace("__DESC__", esc(desc))
+                .replace("__CANON__", url).replace("__KEYWORDS__", esc(keywords))
+                .replace("__JSONLD__", jsonld(slug, title, desc, url, keywords, faq_items)))
     return tokens(head + NAV + body + FOOTER)
 
 
@@ -456,7 +512,7 @@ def extract_keywords() -> str:
     php = (THEME / "inc" / "seo-keywords.php").read_text(encoding="utf-8")
     body = php.split("return array(")[1].rsplit(");", 1)[0]
     kws = re.findall(r'"((?:[^"\\]|\\.)+)"', body)
-    kws = [k.replace('\\"', '"') for k in kws if len(k) > 2]
+    kws = [k.replace("\\\"", "\"") for k in kws]
     assert len(kws) > 100, f"keyword extraction looks wrong: {len(kws)}"
     return ", ".join(dict.fromkeys(kws))
 
