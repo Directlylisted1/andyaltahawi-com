@@ -256,7 +256,7 @@ def jsonld(slug: str, title: str, desc: str, url: str, keywords: str, faq_items=
                     "addressLocality": "Cheyenne", "addressRegion": "WY", "postalCode": "82001",
                     "addressCountry": "US"},
         "description": ("Capital markets advisory and international legal practice: exchange listing readiness, "
-                        "direct listing advisory, Regulation A+ and registered offering preparation, and "
+                        "direct listing advisory, issuer-driven Regulation A+ and registered offering preparation, and "
                         "cross-border structuring for issuers entering U.S. markets."),
         "disambiguatingDescription": ("Advisory and consulting services only. Not a registered broker-dealer, "
                                       "investment adviser, or funding portal; does not provide investment, legal "
@@ -264,7 +264,7 @@ def jsonld(slug: str, title: str, desc: str, url: str, keywords: str, faq_items=
                                       "touching on U.S. legal matters is provided in coordination with affiliated "
                                       "U.S.-admitted securities attorneys."),
         "serviceType": ["NYSE and NASDAQ listing readiness and qualification advisory",
-                        "Direct listing advisory", "Regulation A+ and registered offering preparation",
+                        "Direct listing advisory", "issuer-driven Regulation A+ and registered offering preparation",
                         "Equity line facility introductions and negotiation support",
                         "Cross-border corporate structuring", "International commercial arbitration counsel",
                         "Corporate governance advisory"],
@@ -356,7 +356,7 @@ def home_body() -> str:
     <div class="stat reveal"><div class="num tnum" data-count>40</div><div class="lbl">Years in International Law</div></div>
     <div class="stat reveal d1"><div class="num tnum" data-count>30+</div><div class="lbl">Years on Wall Street</div></div>
     <div class="stat reveal d2"><div class="num tnum" data-count>100s</div><div class="lbl">Companies Taken Public</div></div>
-    <div class="stat reveal d3"><div class="num tnum">$B+</div><div class="lbl">Raised for Issuer Clients</div></div>
+    <div class="stat reveal d3"><div class="num tnum">$B+</div><div class="lbl">Raised in Issuer-Driven Offerings</div></div>
   </div>
 </section>
 
@@ -369,7 +369,7 @@ def home_body() -> str:
     <div class="reveal d1">
       <span class="eyebrow">A Dual-Discipline Career</span>
       <h2>Few advisors bring both qualifications. Fewer apply them in tandem.</h2>
-      <p>Mr. Altahawi has spent his career operating at the intersection of three disciplines: U.S. securities law and SEC compliance, exchange qualification on NYSE and NASDAQ, and international corporate structuring. He has been involved — directly and through advisory mandates — in hundreds of public offerings and billions of dollars of capital raised across market cycles and regulatory regimes.</p>
+      <p>Mr. Altahawi has spent his career operating at the intersection of three disciplines: U.S. securities law and SEC compliance, exchange qualification on NYSE and NASDAQ, and international corporate structuring. He has been involved — directly and through advisory mandates — in hundreds of issuer-driven public offerings and billions of dollars of issuer-raised capital across market cycles and regulatory regimes.</p>
       <ul class="flist">
         <li>Senior Vice President, Investment Banking — Prudential Securities (1994 to 1998), under Hardwick &ldquo;Wick&rdquo; Simmons, then President and CEO of Prudential Securities and later Chairman and CEO of Nasdaq</li>
         <li>Founder &amp; CEO, Adamson Brothers — FINRA-registered broker-dealer 1998 to 2007 (CRD #46684), now a capital markets advisory firm</li>
@@ -405,7 +405,7 @@ def home_body() -> str:
     </div>
     <div class="duo">
       <div class="duo-panel reveal"><img class="photo" src="/assets/img/advisory-1.jpg" alt="Contract execution — international legal practice" loading="lazy"><div class="body"><span class="kicker">The Law</span><h3>Counsel Without Borders</h3><p>Cross-border structuring, international commercial contracts, arbitration through to final award, and governance counsel for public-company boards — practiced since 1988 across civil law, common law, and public international law systems.</p><a class="more" href="/international-advisory/">International Advisory &rarr;</a></div></div>
-      <div class="duo-panel reveal d1"><img class="photo" src="/assets/img/nyse-floor.jpg" alt="New York Stock Exchange trading floor" loading="lazy"><div class="body"><span class="kicker">The Street</span><h3>Wall Street Discipline</h3><p>Underwriting rigor learned inside Prudential Securities in the 1990s, sharpened over hundreds of public offerings through Adamson Brothers — now applied to direct listings, Regulation A+, and exchange qualification on NYSE and NASDAQ.</p><a class="more" href="/direct-nyse-listings/">Capital Markets &rarr;</a></div></div>
+      <div class="duo-panel reveal d1"><img class="photo" src="/assets/img/nyse-floor.jpg" alt="New York Stock Exchange trading floor" loading="lazy"><div class="body"><span class="kicker">The Street</span><h3>Wall Street Discipline</h3><p>Underwriting rigor learned inside Prudential Securities in the 1990s, sharpened over hundreds of issuer-driven public offerings through Adamson Brothers — now applied to direct listings, Regulation A+, and exchange qualification on NYSE and NASDAQ.</p><a class="more" href="/direct-nyse-listings/">Capital Markets &rarr;</a></div></div>
     </div>
   </div>
 </section>
@@ -432,9 +432,9 @@ def home_body() -> str:
       <h2>Four decades. Two demanding professions.</h2>
       <ul class="timeline">
         <li><span class="when tnum">1988 — Present</span><h3>International Legal Practice</h3><p>Law degree, Cairo University Law School. Supreme Court attorney with reciprocal admissions in several jurisdictions; cross-border structuring, arbitration, and governance counsel alongside U.S.-admitted co-counsel.</p></li>
-        <li><span class="when tnum">1994 — 1998</span><h3>Prudential Securities — SVP, Investment Banking</h3><p>Public offerings, private placements, and structured corporate finance at one of the leading U.S. investment banks of the era, during the tenure of Hardwick &ldquo;Wick&rdquo; Simmons, then President and CEO of Prudential Securities and later Chairman and CEO of Nasdaq.</p></li>
+        <li><span class="when tnum">1994 — 1998</span><h3>Prudential Securities — SVP, Investment Banking</h3><p>Issuer-driven public offerings, private placements, and structured corporate finance at one of the leading U.S. investment banks of the era, during the tenure of Hardwick &ldquo;Wick&rdquo; Simmons, then President and CEO of Prudential Securities and later Chairman and CEO of Nasdaq.</p></li>
         <li><span class="when tnum">1998 — 2007</span><h3>Adamson Brothers — Investment Bank</h3><p>A multi-office SEC- and FINRA-registered broker-dealer (CRD #46684) active in trading, market making, and corporate finance — never the subject of a customer complaint or a regulatory citation from FINRA or the NASD.</p></li>
-        <li><span class="when tnum">2007 — Present</span><h3>Adamson Brothers — Capital Markets Advisory</h3><p>Listing readiness, Regulation A+ and registered offerings, direct listing advisory, and cross-border structuring for issuers entering the U.S. markets — with advisory exposure to widely-followed NYSE and NASDAQ direct listings.</p></li>
+        <li><span class="when tnum">2007 — Present</span><h3>Adamson Brothers — Capital Markets Advisory</h3><p>Listing readiness, issuer-driven Regulation A+ and registered offerings, direct listing advisory, and cross-border structuring for issuers entering the U.S. markets — with advisory exposure to widely-followed NYSE and NASDAQ direct listings.</p></li>
       </ul>
     </div>
     <div class="img-frame tall reveal d1"><img src="/assets/img/central-park-skyline.jpg" alt="Midtown Manhattan skyline over Central Park, New York City" loading="lazy"></div>
