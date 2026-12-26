@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andyaltahawi.com/sitemap.xml

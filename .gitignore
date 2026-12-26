@@ -1,0 +1,4 @@
+*.zip
+_backup_*/
+preview/
+restore-pages.php
