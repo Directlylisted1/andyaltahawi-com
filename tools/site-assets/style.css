@@ -396,3 +396,20 @@ h1 em { font-style: normal; color: var(--indigo); }
   .gallery-grid { grid-template-columns: 1fr; }
   .brand-name .tagline { display: none; }
 }
+
+/* ---------- Headlines: bold + indigo gradient (user request) ---------- */
+h1, h2 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  width: fit-content; max-width: 100%;
+  background: linear-gradient(92deg, var(--navy) 0%, var(--indigo-deep) 45%, var(--indigo) 75%, #8b5cf6 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--indigo-deep);
+}
+h1 em { color: inherit; }
+.center h1, .center h2, .section-head.center h2, .cta-band h2 { margin-left: auto; margin-right: auto; }
+.section-navy h2 { background-image: linear-gradient(92deg, #ffffff 0%, #dcdcff 55%, var(--indigo-subtle) 100%); }
+h3 { font-weight: 600; color: var(--indigo-deep); }
+.section-navy h3 { color: #fff; }
+.entry h3, .timeline h3 { color: var(--indigo-press); }
+.stat .num { font-weight: 700; }
